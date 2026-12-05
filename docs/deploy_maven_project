@@ -1,0 +1,125 @@
+A) Import the existing Maven project (fastest)
+
+Prerequisites
+
+Install JDK 17+ (check: java -version)
+
+Install Eclipse IDE for Enterprise Java (Maven support “m2e” is included)
+
+Get the project
+
+Put the project folder (with pom.xml) somewhere on your disk
+(or unzip the ZIP I shared earlier into a folder like C:\SmartBank)
+
+Import into Eclipse
+
+File → Import… → Maven → Existing Maven Projects → Next
+
+Root Directory: browse to your project folder (the one containing pom.xml)
+
+Ensure the pom.xml is detected in the Projects list → Finish
+
+Let Maven resolve everything
+
+Right-click the project → Maven → Update Project… (or press Alt+F5)
+Check Force Update of Snapshots/Releases → OK
+
+Ensure Java 17
+
+Right-click project → Properties → Java Compiler → Enable project specific settings → Compiler compliance level: 17
+
+Also check: Project → Properties → Java Build Path → JRE System Library shows JavaSE-17
+
+Run the app
+
+Open src/main/java/com/smartbank/app/ConsoleApp.java
+
+Right-click → Run As → Java Application
+
+Eclipse Console will show the SmartBank menu 🏦
+
+(Optional) Run automated cases: open TestRunner.java → Run As → Java Application
+
+B) Build it manually inside Eclipse (learn-by-doing)
+
+Create a new Maven project
+
+File → New → Maven Project
+
+Keep “Use default Workspace location” checked → Next
+
+Select archetype maven-archetype-quickstart (if not visible, check “Include snapshot archetypes”) → Next
+
+Group Id: com.smartbank
+
+Artifact Id: smartbank-console
+
+Version: 1.0.0
+
+Finish
+
+Set Java 17 in pom
+Open pom.xml, replace with:
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.smartbank</groupId>
+  <artifactId>smartbank-console</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+  </properties>
+  <dependencies>
+    <!-- add libs later if you want (none required for this console app) -->
+  </dependencies>
+</project>
+
+
+Then: Right-click project → Maven → Update Project…
+
+Create packages
+Under src/main/java, create these packages:
+
+com.smartbank.app
+com.smartbank.model
+com.smartbank.service
+com.smartbank.interfaces
+com.smartbank.exception
+com.smartbank.util
+
+
+Add classes (paste code)
+Create each class with the exact names and paste the code I provided earlier:
+
+Customer, Account, SavingsAccount, CurrentAccount, Transaction
+
+BankService, SmartBankService
+
+LoanEligible, KYCVerification
+
+InsufficientBalanceException, InvalidAccountException
+
+AccountNumberGenerator, BankReports
+
+ConsoleApp, TestRunner
+
+Create extra folders (optional)
+
+Right-click project → New → Folder → docs and sample
+
+Add uml.puml to docs
+
+Add expected_output.txt to sample
+
+Check Java 17
+Same as in method A (Project Properties → Java Compiler 17; Build Path JRE 17)
+
+Run
+
+ConsoleApp.java → Run As → Java Application
+
+TestRunner.java → Run As → Java Application

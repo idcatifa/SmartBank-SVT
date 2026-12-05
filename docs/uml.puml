@@ -1,0 +1,31 @@
+@startuml
+
+interface LoanEligible
+interface KYCVerification
+
+class Customer
+class Account {
+  -String accountNumber
+  -Customer customer
+  -double balance
+  +deposit()
+  +withdraw()
+}
+class SavingsAccount
+class CurrentAccount
+class Transaction
+abstract class BankService
+class SmartBankService
+class AccountNumberGenerator
+class BankReports {
+  class BankAudit
+}
+
+Customer "1" --> "1" Account
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+BankService <|-- SmartBankService
+SmartBankService ..|> LoanEligible
+SmartBankService ..|> KYCVerification
+Account *-- Transaction
+@enduml
